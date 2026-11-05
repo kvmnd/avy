@@ -309,6 +309,11 @@ For example, to make SPC do the same as ?a, use
 This alist must contain all keys used in `avy-keys' which are not
 self-inserting keys and thus aren't read as characters.")
 
+(defcustom avy-search-exit-char ?\r
+  "Character that terminates candidate searching."
+  :type 'character
+  :group 'avy)
+
 ;;* Internals
 ;;** Tree
 (defmacro avy-multipop (lst n)
@@ -2097,7 +2102,7 @@ Otherwise, the whole regex is highlighted."
              (setq overlays nil)
              (cond
                ;; Handle RET
-               ((= char 13)
+               ((= char avy-search-exit-char)
                 (if avy-enter-times-out
                     (setq break t)
                   (setq avy-text (concat avy-text (list ?\n)))))
