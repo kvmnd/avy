@@ -2066,6 +2066,9 @@ newline."
 (defvar avy-text ""
   "Store the input read by `avy--read-candidates'.")
 
+(defvar avy-last-text nil
+  "Last non-empty text entered during `avy--read-candidates'.")
+
 (defun avy--read-candidates (&optional re-builder)
   "Read as many chars as possible and return their occurrences.
 At least one char must be read, and then repeatedly one next char
@@ -2116,6 +2119,12 @@ Otherwise, the whole regex is highlighted."
                 (keyboard-quit))
                (t
                 (setq avy-text (concat avy-text (list char)))))
+             ;; If the entered text is empty, use the last non-empty text
+             (when (and break (equal avy-text "") avy-last-text)
+               (setq avy-text avy-last-text))
+             ;; Save the current as the last non-empty text
+             (unless (equal avy-text "")
+               (setq avy-last-text avy-text))
              ;; Highlight
              (when (>= (length avy-text) 1)
                (let ((case-fold-search
